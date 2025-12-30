@@ -7,9 +7,7 @@ import {environment} from '../../../environments/environment';
 
 @Injectable()
 export class ProductService implements OnInit {
-  // private http: HttpClient | null;
-
-git ini
+ // private http: HttpClient | null;
   // private products: ProductType[] = [];
   //   [
   //   {

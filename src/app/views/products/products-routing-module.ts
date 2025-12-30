@@ -6,8 +6,7 @@ import {ProductPizza} from './product-pizza/product-pizza';
 
 const routes_product: Routes = [
   {path : '', component: Products },
-  {path : ':id',   component: ProductPizza  },
-
+  // {path : ':id',   component: ProductPizza  },
 ];
 
 

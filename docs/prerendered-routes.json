@@ -1,0 +1,8 @@
+{
+  "routes": {
+    "/pizza": {},
+    "/pizza/about": {},
+    "/pizza/order": {},
+    "/pizza/products": {}
+  }
+}

@@ -1,0 +1,2 @@
+import './polyfills.server.mjs';
+import{H as o,c as t}from"./chunk-CMPV76RK.mjs";var i=class e{isLogged=!1;isLogSubject$=new t;get isLog(){return this.isLogged}logIn(){this.isLogged=!0,this.isLogSubject$.next(this.isLogged)}logout(){this.isLogged=!1,this.isLogSubject$.next(this.isLogged)}isLoggedIn(){return this.isLogged}getToken(){return"test"}static \u0275fac=function(s){return new(s||e)};static \u0275prov=o({token:e,factory:e.\u0275fac,providedIn:"root"})};export{i as a};

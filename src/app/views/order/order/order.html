@@ -1,0 +1,37 @@
+<section class="order" id="order" >
+  <div class="container order__container">
+    <div class="order__text">
+      <div class="double-title order__double-title">
+        <a routerLink="/order" [queryParams]="{product: formValues.productTitle + '  ==1== '}"  >Хватит думать!</a>
+        Доставим заказ за 30 минут!
+      </div>
+      <div class="order__text-message" (click)="test_unsscrb()" >
+        Мы гарантированно доставим вашу пиццу за 30 минут с момента оформления
+        заказа. Если мы опоздаем даже на 1 минуту - вы получаете весь заказ бесплатно и ваучер на скидку на
+        следующий заказ. Мы гордимся нашим сервисом и сделаем всё, чтобы наш клиент был доволен и не остался
+        голодный!
+      </div>
+    </div>
+    <div class="order__form">
+      <input type="text" class="base-input order__base-input"
+             [coolInputDefaultBgColor]="'gray'"
+             [coolFocusDefaultBgColor]="'aqua'"
+             coolInput placeholder="Пицца" [(ngModel)]="formValues.productTitle">
+      <input type="text" class="base-input order__base-input" id="address-input" name="address"
+             placeholder="Адрес доставки" [(ngModel)]="formValues.address">
+      <input type="text" class="base-input order__base-input" coolInput placeholder="Телефон"
+             [(ngModel)]="formValues.phone">
+      <button class="btn order__btn" (click)="createOrder()">Оформить заказ</button>
+
+    </div>
+    <div class="order__image  wow animate__backInRight">
+      <img src="./../images/pizza.png" alt="Pizza" class="order__image-img"/>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<app-popup [data]="'Заказ'"></app-popup>

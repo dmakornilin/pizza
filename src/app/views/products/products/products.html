@@ -1,0 +1,22 @@
+<section class="products">
+  <div class="container">
+    <h2 class="products__title" id="products-title">Выберите свою любимую пиццу </h2>
+    <div class="products__items">
+      @if (products) {
+        @for (product of products; track $index) {
+          <product-card [product]="product" [ppNum]="$index+1" (ppChoice)="addToCart(product.title)"></product-card>
+        }
+      }
+    </div>
+    <a (click)="test_tt()">Test</a>
+    @if (loading) {
+      <div class="loader-bg">
+        <div class="loader">
+
+
+        </div>
+      </div>
+    }
+
+  </div>
+</section>

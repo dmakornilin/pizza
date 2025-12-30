@@ -1,0 +1,25 @@
+<section class="products">
+  <div class="container">
+    <h2 class="products__title" id="products-title">Описание пиццы</h2>
+    <div class="product_item">
+
+      @if (product.image) {
+<!--        <div class="product__image"><img src="./images/products/{{product.image}}" alt="Product pizza{{product.id}}"/>  </div>-->
+        <div class="product__image"><img src="{{product.image}}" alt="Product pizza{{product.id}}"/>  </div>
+
+      } @else  {
+        <ng-container *ngTemplateOutlet="defaultImageBlock" ></ng-container>
+      }
+
+      <ng-template #defaultImageBlock><div class="product__image" ><img src="./images/pizza_walp.jpg" alt="Product pizza{{product.id}}"/></div></ng-template>
+
+      <custom-title [title]="product.title"></custom-title>
+      <div class="product__text">{{ product.description  }} </div>
+      <div class="product__action" >
+        <a class="btn product__btn" routerLink="/order" [queryParams]="{product:product.title}">В корзину</a>
+      </div>
+      <a (click)="test_tt()" >Test</a>
+
+    </div>
+  </div>
+</section>

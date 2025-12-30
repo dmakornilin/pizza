@@ -1,0 +1,19 @@
+<div class="product" >
+
+  @if (product.image) {
+    <div class="product__image"><img src="{{product.image}}" alt="Product pizza{{productNumber}}"/> </div>
+  } @else  {
+    <ng-container *ngTemplateOutlet="defaultImageBlock" ></ng-container>
+  }
+
+  <ng-template #defaultImageBlock><div class="product__image" ><img src="./images/pizza_walp.jpg" alt="Product pizza{{productNumber}}"/></div></ng-template>
+
+  <custom-title [title]="product.title"></custom-title>
+  <div class="product__text">{{ product.description  }} </div>
+  <div class="product__action">
+    <a class="btn product__btn" routerLink="/order" [queryParams]="{product:product.title}">В корзину</a>
+    <a class="btn product_card__btn" routerLink="{{product.id}}" >Карточка</a>
+    <br>
+  </div>
+</div>
+

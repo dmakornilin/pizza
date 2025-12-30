@@ -1,94 +1,106 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import {NgForOf, NgOptimizedImage} from '@angular/common';
-import {ProductType} from './types/product.type';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import {FormsModule} from '@angular/forms';
+import {ProductService} from './shared/services/product';
+import {RouterModule, RouterOutlet} from '@angular/router';
+import {CartService} from './shared/services/cart';
+import {HttpClient} from '@angular/common/http';
+import {SharedModule} from './shared/shared-module';
+import {environment} from '../environments/environment';
+
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, NgOptimizedImage, NgForOf, FormsModule],
+  imports: [FormsModule, RouterOutlet, RouterModule, SharedModule],
   templateUrl: './app.html',
+  providers: [ProductService],
   styleUrl: './app.scss'
 })
-export class App {
-  protected readonly title = signal('pizza');
+export class App implements OnInit, OnDestroy {
 
-  public products: ProductType[]=
-    [
-    {
-      image:'product1.png',
-      title: 'Мясная Делюкс',
-      description: 'Пепперони, лук, бекон, томатная паста, колбаски, перец, грибы, соус чили, ананасы',
-    },
-    {
-      image:'product2.png',
-      title: 'Морская Премиум',
-      description: 'Перец, сыр, креветки, кальмары, мидии, лосось',
-    },
-    {
-      image:'product3.png',
-      title: 'Бекон и Сосиски',
-      description: 'Бекон, сыр, сосиски, ананас, томатная паста',
-    },
-    {
-      image:'product4.png',
-      title: 'Куриная Делюкс',
-      description: 'Курица, ананас, сыр Пепперони, соус для пиццы, томатная паста',
-    },
-    {
-      image:'product5.png',
-      title: 'Барбекю Премиум',
-      description: 'Свинина BBQ, соус Барбкею, сыр, курица, соус для пиццы, соус чили',
-    },
-    {
-      image:'product6.png',
-      title: 'Пепперони Дабл',
-      description: 'Пепперони, сыр, колбаса 2 видов: обжаренная и вареная',
-    },
-    {
-      image:'product7.png',
-      title: 'Куриное трио',
-      description: 'Жареная курица, Тушеная курица, Куриные наггетсы, перец, сыр, грибы, соус для пицы',
-    },
-    {
-      image:'product8.png',
-      title: 'Сырная',
-      description: 'Сыр Джюгас, Сыр с плесенью, Сыр Моцарелла, Сыр секретный',
-    },
-  ];
+  // private observable:Observable<number>;
+  // private promise: Promise<string>;
+  // private subject:Subject<number>;
 
-  public formValues ={
-    productTitle:'',
-    address:'',
-    phone:''
+
+  constructor(private cartService: CartService, private http: HttpClient) {
+    // let nn:number = 0;
+
+    // this.subject = new Subject<number>();
+    //
+    // const ints_1 =setInterval(() =>{
+    //   this.subject.next(nn++);
+    // },1000);
+    //
+    // setTimeout (() =>{
+    //   clearInterval(ints_1);
+    //   this.subject.complete();
+    // },6000);
+    //
+    //
+    // // const arr=[1,2,3,4,5];
+    // // const obs = from(arr);
+    // this.observable=from([1,2,3,4,5]) ;
+
+    // this.observable= new Observable(observer => {
+    //
+    //   const int1=setInterval(() => {
+    //     nn++;
+    //     observer.next('hello '+nn.toString());
+    //   }, 1000);
+    //
+    //   const int2=setInterval(() => {
+    //     observer.next('world'+nn.toString());
+    //   }, 3000);
+    //
+    //   setTimeout(()=>{
+    //     observer.unsubscribe();
+    //   }, 8000);
+    //
+    //   return {
+    //     unsubscribe() {
+    //       clearInterval(int1);
+    //       clearInterval(int2);
+    //     }
+    //   }
+    // });
+
+    // this.promise = new Promise<string>((resolve, reject) => {
+    //   setTimeout(() => {
+    //     resolve('hello Promisse');
+    //   },3000)
+    // });
   }
 
-   public scrollTo(target:HTMLElement):void {
-     target.scrollIntoView({behavior: "smooth"});
-   }
+  ngOnDestroy() {
+    // this.subject.unsubscribe();
 
-   public adToCart(product:ProductType,target:HTMLElement):void {
-     this.scrollTo(target);
-     this.formValues.productTitle=product.title;
-   }
+  }
 
-   public createOrder(){
-     if (!this.formValues.productTitle) {
-       alert('Заполните пиццу');
-       return;
-     }
-     if (!this.formValues.address) {
-       alert('Заполните адрес');
-       return;
-     }
-     if (!this.formValues.phone) {
-       alert('Заполните телефон');
-       return;
-     }
+  ngOnInit() {
+    console.log(environment);
 
-     alert('Спасибо за заказ!');
-     this.formValues.productTitle ='';
-     this.formValues.address ='';
-     this.formValues.phone ='';
-   }
+    // this.observable
+    //   .pipe(
+    //     map((nmb:number) => {return 'Счетчик='+nmb.toString()})
+    //   )
+    //
+    //   .subscribe(param => {
+    //   console.log('app map =',param);
+    // });
+
+    // this.promise.then(result => {
+    //   console.log(result);
+    // })
+
+    // this.subject
+    //   .pipe(
+    //     map((nmb:number) => {return 'Счетчик='+(nmb*10).toString()})
+    //   )
+    //   .subscribe(param => {
+    //     console.log('app map =', param);
+    //   });
+
+
+  }
+
 }
